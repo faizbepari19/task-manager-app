@@ -18,17 +18,34 @@ function App() {
     setTasks([...tasks, newTask]);
   };
 
+  const toggleTask = (id) => {
+    setTasks(
+      tasks.map((task) =>
+        task.id === id ? { ...task, completed: !task.completed } : task
+      )
+    );
+  };
+
+  const deleteTask = (id) => {
+    setTasks(tasks.filter((task) => task.id !== id));
+  };
+
   return (
     <div>
       <h1>Task Manager</h1>
       <TaskForm onAddTask={addTask} />
       <ul>
+        {tasks.length == 0 ? <p>No tasks available</p> : null}
+        
         {tasks.map((task) => {
           return (
             <Task
               key={task.id}
+              id={task.id}
               title={task.title}
               completed={task.completed}
+              onToggle={toggleTask}
+              onDelete={deleteTask}
             />
           );
         })}
